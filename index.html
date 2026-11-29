@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <title>الإقرار الشامل للحالة المتألمة والمرافق</title>
+  <style>
+    @page { size: A4; margin: 12mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #e8eef4;
+      color: #1a1a1a;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #1e4b7a;
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .toolbar p { margin: 0; flex: 1 1 320px; font-size: 14px; }
+    button {
+      font: inherit;
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+      background: #fff;
+      color: #1e4b7a;
+      font-weight: 700;
+    }
+    button.primary { background: #1b7a45; color: #fff; }
+    button.ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.65); }
+    .sheet {
+      width: min(210mm, calc(100% - 32px));
+      margin: 16px auto 28px;
+      background: #fff;
+      padding: 12mm 14mm 16mm;
+      box-shadow: 0 8px 28px rgba(0,0,0,.12);
+    }
+    .letterhead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .letterhead-title { flex: 1; min-width: 0; }
+    .letterhead img {
+      width: 32mm;
+      height: 32mm;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+    .mark { text-align: center; letter-spacing: .4em; color: #1e4b7a; margin: 0; }
+    h1 { margin: 4px 0 0; text-align: center; font-size: 22px; color: #1e4b7a; line-height: 1.45; }
+    .doc-no { text-align: center; margin: 8px 0 0; font-weight: 700; }
+    .draft {
+      background: #fff8e6;
+      border: 1px solid #e6c200;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin: 12px 0 16px;
+      text-align: center;
+    }
+    h2 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      color: #1e4b7a;
+      break-after: avoid;
+    }
+    p { margin: 0 0 8px; }
+    ol { margin: 0 0 10px; padding: 0 22px 0 0; }
+    li { margin-bottom: 4px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 16px;
+      margin-bottom: 8px;
+    }
+    .field {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      min-width: 0;
+    }
+    .field.full { grid-column: 1 / -1; }
+    label.lbl,     .field > span.lbl {
+      color: #1e4b7a;
+      font-weight: 700;
+    }
+    input[type="text"], textarea {
+      font: inherit;
+      color: inherit;
+      background: transparent;
+    }
+    input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      border-bottom: 1px dotted #8aa0b8;
+      padding: 2px 4px;
+    }
+    textarea {
+      width: 100%;
+      border: 1px solid #c5d0dc;
+      border-radius: 6px;
+      min-height: 22mm;
+      padding: 6px 8px;
+      resize: vertical;
+    }
+    .choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      align-items: center;
+      margin: 6px 0 10px;
+    }
+    .choices label { display: inline-flex; align-items: center; gap: 6px; }
+    .note { margin-top: 8px; }
+    .sign-card {
+      border: 1px solid #c5d0dc;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 10px 0;
+      break-inside: avoid;
+    }
+    .sign-card h3 { margin: 0 0 8px; font-size: 15px; color: #1e4b7a; }
+    .sign-grid { display: flex; gap: 12px; }
+    .sign-grid .grow { flex: 1.2; min-width: 0; }
+    .pad-wrap { margin-top: 6px; }
+    canvas.pad {
+      width: 100%;
+      height: 32mm;
+      touch-action: none;
+      cursor: crosshair;
+      background: #f8fbff;
+      border: 1px dashed #9bb0c7;
+      border-radius: 8px;
+    }
+    .finger {
+      flex: 0.8;
+      border: 2px dashed #1b7a45;
+      border-radius: 10px;
+      background: #f3faf5;
+      min-height: 42mm;
+      padding: 8px;
+      text-align: center;
+    }
+    .finger strong { display: block; color: #1b7a45; margin-bottom: 6px; }
+    .finger-note { margin: 0 0 6px; color: #3d6b4f; font-size: 12px; }
+    .finger-slot {
+      min-height: 32mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .finger-slot img { max-width: 100%; max-height: 36mm; object-fit: contain; }
+    .pad-shot {
+      display: none;
+      width: 100%;
+      height: 32mm;
+      object-fit: contain;
+      background: #fff;
+    }
+    body.printing canvas.pad { display: none !important; }
+    body.printing .pad-shot { display: block !important; }
+    .hint { margin: 0; color: #5c6b7a; font-size: 13px; }
+    .annex {
+      break-before: page;
+      margin-top: 8px;
+    }
+    .annex-banner {
+      background: #eef3f8;
+      border: 1px solid #c5d0dc;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+    }
+    .warn {
+      break-before: page;
+      border: 1px solid #c4554d;
+      background: #fff5f4;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 16px;
+    }
+    @media screen and (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+      .sign-grid, .letterhead { flex-direction: column; }
+      .letterhead img { width: 28mm; height: 28mm; }
+      .sheet { padding: 16px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .no-print { display: none !important; }
+      .sheet { width: auto; margin: 0; padding: 0; box-shadow: none; }
+      .grid { grid-template-columns: 1fr 1fr !important; }
+      .sign-grid, .letterhead { flex-direction: row !important; }
+      canvas.pad { display: none !important; }
+      .pad-shot { display: block; }
+      .draft, .finger, .annex-banner, .warn, .pad-shot, .letterhead img {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <p>املأ البيانات، واختر صورة البصمة، ثم امضِ. «حفظ PDF» يقترح اسم الملف: توقيع [اسم الحالة المتألمة] - الإقرار الشامل لخدمة بن سوتير. في الطباعة اختار Save as PDF. الشريط ده مش بيظهر في الملف.</p>
+    <button type="button" class="ghost" id="clearSigns">مسح التوقيعات</button>
+    <button type="button" class="ghost" id="clearPhotos">مسح البصمات</button>
+    <button type="button" class="primary" id="save">حفظ PDF</button>
+  </div>
+
+  <article class="sheet">
+    <header class="letterhead">
+      <img src="iqrar-assets/logo.jpg" alt="شعار خدمة بنسوتير" />
+      <div class="letterhead-title">
+        <p class="mark">✦ † ✦</p>
+        <h1>ملف إقرارات القبول والاستفادة<br>من الخدمة الروحية</h1>
+        <p class="doc-no">المستند رقم (01) — الإقرار الشامل للحالة المتألمة والمرافق</p>
+      </div>
+      <img src="iqrar-assets/pope.jpg" alt="قداسة البابا تواضروس الثاني" />
+    </header>
+    <div class="draft">مسودة للمراجعة القانونية قبل الاعتماد والتطبيق</div>
+
+    <div class="grid">
+      <div class="field"><span class="lbl">اسم المقر</span><input id="placeName" type="text" value="بيت أم النور والآباء السواح" /></div>
+      <div class="field"><span class="lbl">رقم الطلب</span><input type="text" /></div>
+      <div class="field"><span class="lbl">تاريخ تقديم الطلب</span><input id="applyDate" type="text" /></div>
+      <div class="field"><span class="lbl">اسم الحالة المتألمة</span><input id="applicantName" type="text" /></div>
+      <div class="field"><span class="lbl">الرقم القومي / جواز السفر</span><input type="text" /></div>
+      <div class="field"><span class="lbl">رقم الهاتف</span><input type="text" /></div>
+      <div class="field"><span class="lbl">اسم المرافق</span><input type="text" /></div>
+      <div class="field"><span class="lbl">صلة القرابة أو العلاقة بالحالة المتألمة</span><input type="text" /></div>
+      <div class="field full"><span class="lbl">رقم هاتف المرافق</span><input type="text" /></div>
+    </div>
+
+    <h2>أولاً: إقرار تعريف الحالة المتألمة والمرافق على طبيعة الخدمة وحدودها</h2>
+    <p><strong>تعريف الخدمة</strong></p>
+    <p>خدمة بنسوتير هي خدمة تابعة للكنيسة القبطية الأرثوذكسية تحت رعاية البابا تواضروس الثاني، لرعاية المتألمين من محاربات عدو الخير.</p>
+    <p>أقر أنا الموقع أدناه بأنني تقدمت بطلب للاستفادة من الخدمة الروحية التي يقدمها المقر، والتي تشمل الصلاة على المتألمين من محاربات عدو الخير والدعم الروحي والمتابعة حتى يتم الشفاء بنعمة الرب، وفقًا لنظام المقر وإمكاناته.</p>
+    <p>وأقر بأنني أفهم ما يلي:</p>
+    <ol>
+      <li>أن الخدمة المقدمة ذات طبيعة روحية وكنسية، وتهدف إلى تقديم الدعم الروحي والصلاة والمتابعة.</li>
+      <li>أن الخدمة هي خدمة صلاة وفقًا لطقس وصلوات الكنيسة القبطية الأرثوذكسية، وأنها لا تتناقش نهائيًا في الغيبيات أو ما شابه ذلك.</li>
+      <li>أن الاستفادة من الخدمة لا تغني عن مراجعة الأطباء أو المستشفيات أو الجهات الطبية المختصة عند الحاجة.</li>
+      <li>أن هناك تكاملاً بين الأطباء النفسيين والآباء الكهنة لتحديد وتشخيص الحالة لأكثر من مرة، للتأكد مما إذا كانت الحالة تحتاج إلى رعاية نفسية أو تحويل إلى مكان خاص بالطب النفسي.</li>
+      <li>أن في حالة حدوث أي أذى جسدي، فإن المسؤولية تقع على الحالة المتألمة والمرافق.</li>
+    </ol>
+
+    <h2>ثانيًا: إقرار قبول وجودي في هذه الخدمة</h2>
+    <p>أقر بما يلي:</p>
+    <ol>
+      <li>أنني تقدمت بطلب الاستفادة من الخدمة بإرادتي الحرة، ودون إجبار أو ضغط غير مشروع من أي شخص.</li>
+      <li>أنني حصلت على فرصة كافية لفهم طبيعة الخدمة ونظام المقر والالتزامات المترتبة على الاستفادة منها.</li>
+      <li>أن الصلاة من أجلي والمتابعة الروحية تتم بموافقتي وموافقة المرافقين لي، ويحق لي طلب التوقف أو المغادرة وفق الإجراءات المنظمة.</li>
+      <li>أنني أتعهد بتقديم معلومات صحيحة وكاملة عن حالتي الصحية والنفسية والأدوية التي أتناولها، وأي ظروف قد تؤثر على سلامتي أو سلامة الآخرين.</li>
+      <li>أتعهد بإبلاغ المسؤول المختص فورًا عند حدوث أي تغير مهم في حالتي أو ظهور أفكار أو تصرفات قد تعرضني أو تعرض الآخرين للخطر.</li>
+      <li>أن وجود المرافق شرط لقبول طلبي والحصول على الخدمة، فلا يُقبل أي طلب صلاة ولا يُصلَّى لأي حالة إلا في حالة وجود المرافق، وأن يكون المرافق ذا صلة قرابة محددة بي، سواء كان زوجًا أو زوجة أو أبًا أو أمًا أو غير ذلك من صلات القرابة، على أن تكون هذه الصلة مثبتة ورقيًا.</li>
+      <li>وأن المرافق يتحمل المسؤولية الكاملة عن الحالة المتألمة، شخصها وجسدها، من تاريخ دخولها المقر حتى تاريخ مغادرتها، بما في ذلك إيذاؤها لنفسها أو محاولتها الانتحار أو قيامها بعمل شغب في المكان أو أي تصرف يصدر عنها، وأن المقر لا يتحمل أي مسؤولية عن ذلك.</li>
+    </ol>
+
+    <h2>ثالثًا: إقرار التزامات الحالة المتألمة والمرافق معها</h2>
+    <p>أتعهد أنا المرافق مع الحالة المتألمة، كلٌّ في حدود دوره ومسؤوليته، بما يلي:</p>
+    <ol>
+      <li>الالتزام بتعليمات السلامة والنظام الداخلي للمقر.</li>
+      <li>عدم الاعتداء اللفظي أو الجسدي على أي شخص داخل المقر.</li>
+      <li>عدم إدخال أي مواد أو أدوات محظورة أو خطرة.</li>
+      <li>عدم إخفاء أي معلومات جوهرية تتعلق بمحاولات إيذاء النفس أو الآخرين أو وجود خطر عاجل، متى كانت هذه المعلومات معلومة لنا.</li>
+      <li>أن يقدم المرافق الدعم والمساندة للحالة المتألمة، وأن يتعاون مع الإدارة، وأن يلتزم بالتعليمات المحددة له أثناء فترة الإقامة.</li>
+      <li>ألا يترك المرافق الحالة المتألمة في موقف خطر، وأن يبلغ المسؤول المختص فورًا عند ملاحظة أي تغير مقلق في حالتها، وذلك في حدود دوره وقدرته وما يتم الاتفاق عليه معه.</li>
+    </ol>
+    <p><strong>في حالة الطوارئ:</strong></p>
+    <p>أقر بأنني أفهم أن المقر قد يتخذ الإجراءات اللازمة عند ظهور حالة طارئة أو خطر على الحياة أو السلامة، ومنها:</p>
+    <ol>
+      <li>التواصل مع جهة طبية مختصة.</li>
+      <li>إخطار الشخص المسؤول أو جهة الاتصال المحددة في بيانات الطلب.</li>
+      <li>اتخاذ إجراءات السلامة العاجلة في حدود إمكانات المقر والقانون.</li>
+      <li>توثيق الواقعة والإجراءات التي تم اتخاذها.</li>
+    </ol>
+
+    <h2>رابعًا: إقرار الخصوصية وسرية الحالات</h2>
+    <p>أتعهد أنا المرافق مع الحالة المتألمة بما يلي:</p>
+    <ol>
+      <li>المحافظة على سرية أسماء وبيانات وظروف جميع الأشخاص الذين نتعامل معهم أو نراهم أو نسمع عنهم داخل المقر.</li>
+      <li>عدم نقل أو نشر أو تداول أي معلومات تخص الحالات الأخرى خارج المقر.</li>
+      <li>عدم التحدث عن تفاصيل حالة أي شخص أو ظروفه الشخصية مع أشخاص من خارج فريق العمل المختص.</li>
+      <li>عدم استخدام أي معلومات يتم الاطلاع عليها داخل المقر للإساءة إلى أي شخص أو التشهير به أو انتهاك خصوصيته.</li>
+    </ol>
+    <p>ويُستثنى من ذلك الإبلاغ عن خطر أو إساءة أو واقعة تستوجب التدخل، أو الإفصاح الذي يوجبه القانون، أو ما يلزم لحماية حياة شخص أو سلامته.</p>
+    <p>ويجوز أن تؤدي مخالفة السرية إلى مراجعة استمرار الاستفادة من الخدمة واتخاذ الإجراءات التنظيمية المناسبة، بعد التحقق من الواقعة وسماع أقوال الأطراف المعنية.</p>
+
+    <h2>خامسًا: إقرار منع التصوير والتسجيل</h2>
+    <p>حرصًا على خصوصية وسرية جميع المتواجدين داخل المقر، أتعهد بالامتناع عن:</p>
+    <ol>
+      <li>التصوير الفوتوغرافي أو تصوير الفيديو داخل المقر دون تصريح كتابي مسبق من الإدارة.</li>
+      <li>تسجيل المحادثات أو الجلسات أو الصلوات صوتيًا دون تصريح كتابي مسبق.</li>
+      <li>تصوير أي شخص أو مستند أو مكان يتيح التعرف على هوية الحالات أو ظروفها.</li>
+      <li>نشر أو إرسال أي صور أو تسجيلات أو معلومات تخص المقر أو المتواجدين فيه.</li>
+    </ol>
+
+    <h2>سادسًا: إقرار المتعلقات الشخصية</h2>
+    <p>أقر بأنني مسؤول عن المحافظة على متعلقاتي الشخصية التي أحضرها إلى المقر.</p>
+    <p>وأفهم أن المقر لا يتحمل تلقائيًا مسؤولية كل فقد أو تلف يحدث للمتعلقات الشخصية، وتُبحث كل واقعة وفق ظروفها وأسبابها والمسؤولية القانونية عنها.</p>
+
+    <h2>سابعًا: إقرار المواعيد والالتزام بجلسات الصلاة والمتابعة</h2>
+    <p>أقر وأتعهد بما يلي:</p>
+    <ol>
+      <li>الالتزام بالمواعيد المحددة لجلسات الصلاة والمتابعة والتعليمات التنظيمية المرتبطة بها.</li>
+      <li>إبلاغ المسؤول المختص والاعتذار مسبقًا كلما أمكن ذلك، في حالة تعذر الحضور أو التأخر.</li>
+      <li>أن تكرار الغياب أو الاعتذار دون مبرر مقبول قد يؤدي إلى مراجعة الطلب وتقييم مدى جدية الاستفادة من الخدمة.</li>
+      <li>أنه في حالة تكرار الغياب ثلاث مرات دون مبرر مقبول، يجوز للإدارة عرض الطلب على المسؤول المختص لمراجعته، وقد يصدر قرار باستمرار الخدمة أو تعديلها أو إغلاق الطلب وفقًا لظروف الحالة، مع إخطار الحالة المتألمة.</li>
+      <li>أنني أوافق على التواصل والمتابعة هاتفيًا أو بأي وسيلة من وسائل التواصل الاجتماعي، عن طريق الخدام أو الأب المسؤول، في أي وقت حين تستدعي الضرورة القصوى.</li>
+      <li>أن المرافق مع الحالة يوافق على التواصل والمتابعة هاتفيًا أو بأي وسيلة من وسائل التواصل حتى يتم الشفاء بنعمة الرب.</li>
+    </ol>
+
+    <h2>ثامنًا: إقرار مجانية الخدمة والتبرعات</h2>
+    <p>أقر بأنني أفهم أن:</p>
+    <ol>
+      <li>جميع الخدمات الروحية المقدمة من المقر مجانية تمامًا.</li>
+      <li>لا يُطلب مني دفع أي مبلغ مقابل القبول أو الإقامة أو الصلاة أو المتابعة.</li>
+      <li>التبرعات، إن وجدت، اختيارية تمامًا وتتم بإرادة المتبرع الحرة.</li>
+      <li>عدم تقديم أي تبرع لا يؤثر بأي شكل على قبول الطلب أو أولوية الصلاة أو مدة الاستفادة من الخدمة.</li>
+      <li>لا يجوز لأي شخص مطالبة الحالة المتألمة أو المرافق بمبالغ مالية شخصية مقابل الخدمات المقدمة داخل المقر.</li>
+    </ol>
+
+    <h2>تاسعًا: إقرار الشكاوى والاعتراضات</h2>
+    <p>يحق للحالة المتألمة أو المرافق تقديم شكوى أو ملاحظة بشأن أي خدمة أو تصرف أو قرار داخل المقر.</p>
+    <p>وأقر بأنني أفهم أن:</p>
+    <ol>
+      <li>الشكاوى تُحال إلى لجنة الشكاوى أو المسؤول المختص وفق النظام الداخلي.</li>
+      <li>يتم تسجيل الشكوى ومراجعتها والتحقق من الوقائع وسماع الأطراف المعنية.</li>
+      <li>يحق لمقدم الشكوى طلب معرفة ما تم اتخاذه بشأن شكواه، في حدود السرية وحقوق الآخرين.</li>
+    </ol>
+
+    <h2>عاشرًا: إقرار طلب المغادرة وإنهاء الإقامة</h2>
+    <p>أقر بأنني أفهم أن طلب مغادرة المقر أو إنهاء الإقامة يتم إبلاغ المسؤول المختص به، حتى يتم تنظيم إجراءات المغادرة والتأكد من استلام الحالة المتألمة لمتعلقاتها ومستنداتها.</p>
+    <p>وأقر بأن المسؤولية الكاملة عن المغادرة تقع على الحالة المتألمة والمرافق، وأنهما يتحملان وحدهما كامل المسؤولية عن المغادرة، ولا يتحمل المقر أي مسؤولية عن أي شيء يحدث بعد المغادرة.</p>
+
+    <h2>الحادي عشر: إقرار مراجعة الطلب أو إغلاقه</h2>
+    <p>أقر بأن الإدارة لها الحق في مراجعة استمرار الاستفادة من الخدمة في الحالات التالية:</p>
+    <ol>
+      <li>مخالفة التعليمات الأساسية للمقر، والسابق ذكرها في الإقرار.</li>
+      <li>تكرار الغياب دون مبرر.</li>
+      <li>الإخلال بسرية الحالات أو انتهاك خصوصية الآخرين.</li>
+      <li>التصرف بطريقة تعرض الحالة المتألمة أو الآخرين للخطر.</li>
+      <li>ظهور احتياجات طبية أو نفسية تتجاوز طبيعة الخدمة وإمكانات المقر.</li>
+      <li>تقديم بيانات جوهرية غير صحيحة تؤثر على قرار القبول أو السلامة.</li>
+      <li>أن أي مخالفة لأي بند من بنود هذا الإقرار قد تؤدي إلى إخراج الحالة المتألمة من الخدمة، وأن عدم الاستجابة لذلك يعرض الحالة المتألمة للمساءلة القانونية.</li>
+    </ol>
+
+    <h2>الثاني عشر: الإقرار النهائي والموافقة</h2>
+    <p>أقر أنا الحالة المتألمة والموقعة أدناه بأنني قرأت هذا المستند أو تمت تلاوته وشرحه لي، وفهمت بنوده، وأتيحت لي فرصة طرح الأسئلة والاستفسار عن أي نقطة غير واضحة.</p>
+    <p>وأقر بموافقتي على الاستفادة من الخدمة وفقًا لطبيعتها ونظامها والالتزامات الموضحة في هذا المستند.</p>
+    <p>كما أقر أنا المرافق بأنني اطلعت على البنود التي تخص دوري ومسؤولياتي، وأوافق على الالتزام بها.</p>
+
+    <div class="sign-card">
+      <h3>توقيع الحالة المتألمة</h3>
+      <div class="sign-grid">
+        <div class="grow">
+          <div class="grid">
+            <div class="field full"><span class="lbl">الاسم</span><input type="text" /></div>
+            <div class="field full"><span class="lbl">التاريخ</span><input type="text" /></div>
+          </div>
+          <div class="pad-wrap">
+            <span class="lbl">التوقيع</span>
+            <canvas class="pad" width="800" height="260"></canvas>
+          </div>
+        </div>
+        <div class="finger">
+          <strong>البصمة</strong>
+          <p class="finger-note">تُلصق هنا صورة البصمة، أو تُوضع بصمة الحبر.</p>
+          <div class="finger-slot" data-photo>
+            <p class="hint no-print">اضغط هنا واختر صورة البصمة</p>
+            <img alt="بصمة الحالة المتألمة" hidden />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sign-card">
+      <h3>توقيع المرافق</h3>
+      <div class="sign-grid">
+        <div class="grow">
+          <div class="grid">
+            <div class="field full"><span class="lbl">الاسم</span><input type="text" /></div>
+            <div class="field full"><span class="lbl">التاريخ</span><input type="text" /></div>
+          </div>
+          <div class="pad-wrap">
+            <span class="lbl">التوقيع</span>
+            <canvas class="pad" width="800" height="260"></canvas>
+          </div>
+        </div>
+        <div class="finger">
+          <strong>البصمة</strong>
+          <p class="finger-note">تُلصق هنا صورة البصمة، أو تُوضع بصمة الحبر.</p>
+          <div class="finger-slot" data-photo>
+            <p class="hint no-print">اضغط هنا واختر صورة البصمة</p>
+            <img alt="بصمة المرافق" hidden />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sign-card">
+      <h3>مسؤول الاستقبال</h3>
+      <div class="grid">
+        <div class="field"><span class="lbl">الاسم</span><input type="text" /></div>
+        <div class="field"><span class="lbl">التاريخ</span><input type="text" /></div>
+      </div>
+      <div class="pad-wrap">
+        <span class="lbl">التوقيع</span>
+        <canvas class="pad" width="900" height="220"></canvas>
+      </div>
+    </div>
+
+    <div class="sign-card">
+      <h3>المسؤول المختص بالمقر</h3>
+      <div class="grid">
+        <div class="field"><span class="lbl">الاسم</span><input type="text" /></div>
+        <div class="field"><span class="lbl">الصفة</span><input type="text" /></div>
+        <div class="field full"><span class="lbl">التاريخ</span><input type="text" /></div>
+      </div>
+      <div class="pad-wrap">
+        <span class="lbl">التوقيع</span>
+        <canvas class="pad" width="900" height="220"></canvas>
+      </div>
+    </div>
+
+    <section class="annex">
+      <div class="annex-banner">
+        <strong>ملحق داخلي — خاص بإدارة المقر فقط</strong>
+        <div>لا يُطلب من الحالة المتألمة أو المرافق التوقيع عليه.</div>
+      </div>
+
+      <h2>أولاً: بيانات مراجعة وقبول الحالة</h2>
+      <div class="grid">
+        <div class="field"><span class="lbl">رقم الطلب</span><input type="text" /></div>
+        <div class="field"><span class="lbl">تاريخ المقابلة</span><input type="text" /></div>
+        <div class="field full"><span class="lbl">اسم المسؤول الذي أجرى المقابلة</span><input type="text" /></div>
+      </div>
+      <div class="choices">
+        <span class="lbl">نتيجة مراجعة الطلب</span>
+        <label><input type="radio" name="reviewResult" /> قبول</label>
+        <label><input type="radio" name="reviewResult" /> قبول بشروط</label>
+        <label><input type="radio" name="reviewResult" /> إحالة لجهة متخصصة</label>
+        <label><input type="radio" name="reviewResult" /> عدم قبول</label>
+      </div>
+      <div class="field full"><span class="lbl">ملاحظات إدارية</span></div>
+      <textarea></textarea>
+
+      <h2>ثانيًا: قرار الإقامة</h2>
+      <div class="choices">
+        <label><input type="radio" name="stayDays" /> لا توجد إقامة</label>
+        <label><input type="radio" name="stayDays" /> إقامة لمدة يوم</label>
+        <label><input type="radio" name="stayDays" /> إقامة لمدة يومين</label>
+        <label><input type="radio" name="stayDays" /> مدة أخرى: <input type="text" style="width:28mm" /></label>
+      </div>
+      <div class="grid">
+        <div class="field"><span class="lbl">تاريخ بداية الإقامة</span><input type="text" /></div>
+        <div class="field"><span class="lbl">تاريخ المراجعة</span><input type="text" /></div>
+        <div class="field full"><span class="lbl">اسم المسؤول صاحب القرار</span><input type="text" /></div>
+      </div>
+      <div class="field full"><span class="lbl">مبررات القرار الإدارية</span></div>
+      <textarea></textarea>
+
+      <h2>ثالثًا: تقرير واقعة أو طوارئ</h2>
+      <div class="grid">
+        <div class="field"><span class="lbl">رقم الواقعة</span><input type="text" /></div>
+        <div class="field"><span class="lbl">تاريخ ووقت الواقعة</span><input type="text" /></div>
+        <div class="field"><span class="lbl">مكان الواقعة</span><input type="text" /></div>
+        <div class="field"><span class="lbl">أسماء الأشخاص المعنيين</span><input type="text" /></div>
+      </div>
+      <div class="field full"><span class="lbl">وصف موضوعي لما حدث</span></div>
+      <textarea></textarea>
+      <div class="field full" style="margin-top:8px"><span class="lbl">الإجراءات الفورية التي اتُّخذت</span></div>
+      <textarea></textarea>
+      <div class="choices">
+        <span class="lbl">هل تم التواصل مع جهة طبية؟</span>
+        <label><input type="radio" name="calledMed" /> نعم</label>
+        <label><input type="radio" name="calledMed" /> لا</label>
+      </div>
+      <div class="choices">
+        <span class="lbl">هل تم إخطار جهة الاتصال؟</span>
+        <label><input type="radio" name="calledKin" /> نعم</label>
+        <label><input type="radio" name="calledKin" /> لا</label>
+      </div>
+      <div class="field full"><span class="lbl">أسماء الشهود إن وجدوا</span><input type="text" /></div>
+      <div class="grid" style="margin-top:8px">
+        <div>
+          <div class="field"><span class="lbl">اسم محرر التقرير</span><input type="text" /></div>
+          <canvas class="pad" width="700" height="200"></canvas>
+        </div>
+        <div>
+          <div class="field"><span class="lbl">اسم المسؤول الذي راجع التقرير</span><input type="text" /></div>
+          <canvas class="pad" width="700" height="200"></canvas>
+        </div>
+      </div>
+
+      <h2>رابعًا: سجل المغادرة والاستلام والتسليم</h2>
+      <div class="grid">
+        <div class="field"><span class="lbl">رقم الطلب</span><input type="text" /></div>
+        <div class="field"><span class="lbl">تاريخ ووقت المغادرة</span><input type="text" /></div>
+        <div class="field full"><span class="lbl">سبب المغادرة</span><input type="text" /></div>
+      </div>
+      <div class="choices">
+        <span class="lbl">هل كانت المغادرة بطلب الحالة المتألمة؟</span>
+        <label><input type="radio" name="leftByRequest" /> نعم</label>
+        <label><input type="radio" name="leftByRequest" /> لا</label>
+      </div>
+      <div class="grid">
+        <div class="field"><span class="lbl">اسم الشخص الذي تسلّم الحالة</span><input type="text" /></div>
+        <div class="field"><span class="lbl">صلة القرابة</span><input type="text" /></div>
+        <div class="field"><span class="lbl">رقم الهاتف</span><input type="text" /></div>
+      </div>
+      <div class="choices">
+        <span class="lbl">هل تم تسليم المتعلقات الشخصية؟</span>
+        <label><input type="radio" name="itemsBack" /> نعم</label>
+        <label><input type="radio" name="itemsBack" /> لا</label>
+      </div>
+      <div class="choices">
+        <span class="lbl">هل تم تقديم توصية طبية أو إحالة؟</span>
+        <label><input type="radio" name="medReferral" /> نعم</label>
+        <label><input type="radio" name="medReferral" /> لا</label>
+      </div>
+      <div class="field full"><span class="lbl">ملاحظات</span></div>
+      <textarea></textarea>
+      <div class="grid" style="margin-top:8px">
+        <div>
+          <span class="lbl">توقيع مسؤول التسليم</span>
+          <canvas class="pad" width="700" height="200"></canvas>
+        </div>
+        <div>
+          <span class="lbl">توقيع المستلم</span>
+          <canvas class="pad" width="700" height="200"></canvas>
+        </div>
+      </div>
+
+      <h2>خامسًا: مراجعة أو إغلاق الطلب</h2>
+      <div class="grid">
+        <div class="field"><span class="lbl">رقم الطلب</span><input type="text" /></div>
+        <div class="field"><span class="lbl">تاريخ المراجعة</span><input type="text" /></div>
+        <div class="field full"><span class="lbl">سبب المراجعة</span><input type="text" /></div>
+      </div>
+      <div class="field full"><span class="lbl">ملخص الوقائع</span></div>
+      <textarea></textarea>
+      <div class="field full" style="margin-top:8px"><span class="lbl">أقوال الحالة المتألمة أو المرافق</span></div>
+      <textarea></textarea>
+      <div class="choices">
+        <span class="lbl">القرار</span>
+        <label><input type="radio" name="finalDecision" /> استمرار</label>
+        <label><input type="radio" name="finalDecision" /> تعديل الخدمة</label>
+        <label><input type="radio" name="finalDecision" /> تعليق مؤقت</label>
+        <label><input type="radio" name="finalDecision" /> إغلاق الطلب</label>
+        <label><input type="radio" name="finalDecision" /> إحالة لجهة متخصصة</label>
+      </div>
+      <div class="field full"><span class="lbl">مبررات القرار</span></div>
+      <textarea></textarea>
+      <div class="field" style="margin-top:8px"><span class="lbl">اسم المسؤول المختص</span><input type="text" /></div>
+      <canvas class="pad" width="900" height="200"></canvas>
+
+      <h2>بيانات ضبط المستند</h2>
+      <div class="grid">
+        <div class="field"><span class="lbl">رقم الإصدار</span><input type="text" value="0.1" /></div>
+        <div class="field"><span class="lbl">تاريخ الإصدار</span><input type="text" /></div>
+        <div class="field"><span class="lbl">الجهة المسؤولة عن المراجعة</span><input type="text" value="إدارة المقر" /></div>
+        <div class="field"><span class="lbl">حالة المستند</span><input type="text" value="مسودة للمراجعة القانونية قبل الاعتماد والتطبيق" /></div>
+      </div>
+    </section>
+
+    <div class="warn">
+      <strong>تنبيه:</strong>
+      يجب مراجعة هذا المستند مع محامٍ مصري مختص، ومراجعة التراخيص والاشتراطات القانونية للمقر ونشاطه وطبيعة الإقامة قبل بدء استقبال الحالات. هذا الإقرار لا يحل محل التراخيص أو إجراءات السلامة أو الرعاية الطبية اللازمة.
+    </div>
+  </article>
+
+  <script>
+    const clears = [];
+    document.querySelectorAll('canvas.pad').forEach((canvas) => {
+      const ctx = canvas.getContext('2d');
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#142033';
+      let drawing = false;
+      const point = (ev) => {
+        const r = canvas.getBoundingClientRect();
+        const src = ev.touches ? ev.touches[0] : ev;
+        return {
+          x: (src.clientX - r.left) * (canvas.width / r.width),
+          y: (src.clientY - r.top) * (canvas.height / r.height)
+        };
+      };
+      const start = (ev) => {
+        drawing = true;
+        const p = point(ev);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ev.preventDefault();
+      };
+      const move = (ev) => {
+        if (!drawing) return;
+        const p = point(ev);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        ev.preventDefault();
+      };
+      const shot = document.createElement('img');
+      shot.className = 'pad-shot';
+      shot.alt = 'التوقيع';
+      canvas.after(shot);
+      const refreshShot = () => {
+        shot.src = pngDataUrl(canvas, 1000);
+      };
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      const stop = () => { drawing = false; refreshShot(); };
+      canvas.addEventListener('touchend', stop);
+      window.addEventListener('mouseup', stop);
+      clears.push(() => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        refreshShot();
+      });
+    });
+
+    function pngDataUrl(source, maxEdge) {
+      const w0 = source.width;
+      const h0 = source.height;
+      const scale = Math.min(1, maxEdge / Math.max(w0, h0));
+      const w = Math.max(1, Math.round(w0 * scale));
+      const h = Math.max(1, Math.round(h0 * scale));
+      const out = document.createElement('canvas');
+      out.width = w;
+      out.height = h;
+      const c = out.getContext('2d');
+      c.fillStyle = '#ffffff';
+      c.fillRect(0, 0, w, h);
+      c.drawImage(source, 0, 0, w, h);
+      return out.toDataURL('image/png');
+    }
+
+    function jpegDataUrl(source, maxEdge, quality) {
+      const w0 = source.naturalWidth || source.width;
+      const h0 = source.naturalHeight || source.height;
+      const scale = Math.min(1, maxEdge / Math.max(w0, h0));
+      const w = Math.max(1, Math.round(w0 * scale));
+      const h = Math.max(1, Math.round(h0 * scale));
+      const out = document.createElement('canvas');
+      out.width = w;
+      out.height = h;
+      const c = out.getContext('2d');
+      c.fillStyle = '#ffffff';
+      c.fillRect(0, 0, w, h);
+      c.drawImage(source, 0, 0, w, h);
+      return out.toDataURL('image/jpeg', quality);
+    }
+
+    function mountPrintShots() {
+      document.querySelectorAll('canvas.pad').forEach((canvas) => {
+        const shot = canvas.nextElementSibling;
+        if (shot && shot.classList.contains('pad-shot')) {
+          shot.src = pngDataUrl(canvas, 1000);
+        }
+      });
+      document.body.classList.add('printing');
+    }
+
+    const photoClears = [];
+    document.querySelectorAll('[data-photo]').forEach((slot) => {
+      const img = slot.querySelector('img');
+      const hint = slot.querySelector('.hint');
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*';
+      input.hidden = true;
+      document.body.appendChild(input);
+      slot.addEventListener('click', () => input.click());
+      input.addEventListener('change', () => {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const raw = new Image();
+          raw.onload = () => {
+            img.src = jpegDataUrl(raw, 420, 0.62);
+            img.hidden = false;
+            if (hint) hint.hidden = true;
+          };
+          raw.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+      photoClears.push(() => {
+        img.hidden = true;
+        img.removeAttribute('src');
+        if (hint) hint.hidden = false;
+        input.value = '';
+      });
+    });
+
+    const applyDate = document.getElementById('applyDate');
+    if (applyDate && !applyDate.value) {
+      applyDate.value = new Date().toLocaleDateString('ar-EG');
+    }
+    document.getElementById('clearSigns').onclick = () => clears.forEach((fn) => fn());
+    document.getElementById('clearPhotos').onclick = () => photoClears.forEach((fn) => fn());
+    const applicantName = document.getElementById('applicantName');
+    const fileTitle = () => {
+      const name = (applicantName.value || '').trim().replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ');
+      return name ? `توقيع ${name} - الإقرار الشامل لخدمة بن سوتير` : '';
+    };
+    applicantName.addEventListener('input', () => {
+      const title = fileTitle();
+      if (title) document.title = title;
+    });
+    document.getElementById('save').onclick = () => {
+      const title = fileTitle();
+      if (!title) {
+        alert('اكتب اسم الحالة المتألمة أولاً. اسم الملف هيبقى: توقيع [الاسم] - الإقرار الشامل لخدمة بن سوتير');
+        applicantName.focus();
+        return;
+      }
+      document.title = title;
+      mountPrintShots();
+      const shots = [...document.querySelectorAll('img.pad-shot')];
+      Promise.all(shots.map((img) => (img.decode ? img.decode().catch(() => {}) : Promise.resolve())))
+        .then(() => new Promise((resolve) => setTimeout(resolve, 200)))
+        .then(() => window.print());
+    };
+    window.addEventListener('beforeprint', mountPrintShots);
+    window.addEventListener('afterprint', () => {
+      document.body.classList.remove('printing');
+    });
+  </script>
+</body>
+</html>
